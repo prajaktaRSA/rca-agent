@@ -78,7 +78,10 @@ def test_read_paths():
 
 def test_tool_allowlist_per_agent():
     c = lambda t, a: G.check(t, {}, a)[0]
-    assert c("Agent", LEAD) and c("mcp__rca__get_alert", LEAD)
+    assert G.check("Agent", {"subagent_type": "log-analyst"}, LEAD)[0]
+    assert not G.check("Agent", {"subagent_type": "general-purpose"}, LEAD)[0]
+    assert not G.check("Task", {"subagent_type": "Explore"}, LEAD)[0]
+    assert c("mcp__rca__get_alert", LEAD)
     assert not c("Bash", LEAD) and not c("mcp__rca__search_logs", LEAD)   # lead delegates
     assert not c("WebFetch", LEAD) and not c("WebSearch", CI)
     assert c("mcp__rca__search_logs", "log-analyst") and not c("Read", "log-analyst")

@@ -30,6 +30,7 @@ AGENT_TOOLS: dict[str, set[str]] = {
     "repro-tester": {"Read", "Write", "Bash"},
     "rca-reviewer": {"Read"},
 }
+SUBAGENTS = set(AGENT_TOOLS) - {LEAD}
 assert all(t in ALL_TOOLS for t in LEAD_TOOLS)
 
 GIT_READ = {"log", "show", "diff", "blame", "archive", "tag", "rev-parse", "ls-files"}
@@ -169,6 +170,11 @@ class Guard:
             return False, f"unknown agent {agent!r}"
         if tool not in allowed:
             return False, f"tool {tool} not allowed for {agent}"
+        if tool in ("Agent", "Task"):
+            sub = tool_input.get("subagent_type")
+            if sub not in SUBAGENTS:
+                return False, f"delegate only to {sorted(SUBAGENTS)}; got {sub!r}"
+            return True, ""
         if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
             return self._writable(tool_input.get("file_path") or tool_input.get("notebook_path", ""), agent)
         if tool == "Read":
