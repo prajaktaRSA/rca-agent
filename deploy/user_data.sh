@@ -12,8 +12,8 @@ dnf install -y git make tar
 cat > /etc/profile.d/rca-agent.sh <<'EOF'
 export CLAUDE_CODE_USE_BEDROCK=1
 export AWS_REGION=us-east-1
-export ANTHROPIC_MODEL=us.anthropic.claude-sonnet-4-6
-export ANTHROPIC_DEFAULT_SONNET_MODEL=us.anthropic.claude-sonnet-4-6
+export ANTHROPIC_MODEL=us.anthropic.claude-sonnet-5-5
+export ANTHROPIC_DEFAULT_SONNET_MODEL=us.anthropic.claude-sonnet-5-5
 export ANTHROPIC_DEFAULT_HAIKU_MODEL=us.anthropic.claude-haiku-4-5-20251001-v1:0
 export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
 export PATH="$HOME/.local/bin:$PATH"

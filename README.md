@@ -64,7 +64,7 @@ Config is env vars only, listed in `deploy/env.example`. No keys in code.
 ## Deploy in 15 minutes (AWS, us-east-1)
 
 **Prerequisites**
-1. Bedrock → Model access in **us-east-1**: Anthropic models enabled. The first time, submit the Anthropic use-case form and wait a few minutes.
+1. Bedrock in **us-east-1**: an **active** (not Legacy) Claude model your account can use. Default: `us.anthropic.claude-sonnet-5-5`; override with `ANTHROPIC_MODEL`. The first time, submit the Anthropic use-case form if asked.
 2. This repo pushed to GitHub. Make it public (all data is synthetic), or keep it private and use `https://<read-only-token>@github.com/<you>/rca-agent.git` as REPO_URL. The token is stripped from the remote after the clone, but it stays visible in the instance's user data.
 3. Recommended: AWS Budgets → create a monthly cost budget (e.g. $20) with an email alert.
 
@@ -73,7 +73,7 @@ Config is env vars only, listed in `deploy/env.example`. No keys in code.
 git clone https://github.com/prajaktaRSA/rca-agent.git rca-agent && cd rca-agent
 bash deploy/aws_setup.sh https://github.com/prajaktaRSA/rca-agent.git
 ```
-This creates the role `rca-agent-role` (Bedrock invoke + SSM core), an instance profile, a security group with no inbound rules, and a t3.small AL2023 instance with 20 GB gp3, tagged `Name=rca-agent`. It prints the instance id.
+This creates the role `rca-agent-role` (Bedrock invoke, the Marketplace subscribe actions Bedrock needs on first model use, SSM core), an instance profile, a security group with no inbound rules, and a t3.small AL2023 instance with 20 GB gp3, tagged `Name=rca-agent`. It prints the instance id.
 
 **On the instance** (EC2 → Instances → rca-agent → Connect → Session Manager → Connect)
 ```

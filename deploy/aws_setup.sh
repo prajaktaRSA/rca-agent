@@ -39,6 +39,13 @@ POLICY=$(cat <<'JSON'
         "arn:aws:bedrock:*:*:application-inference-profile/*",
         "arn:aws:bedrock:*::foundation-model/*"
       ]
+    },
+    {
+      "Sid": "BedrockMarketplaceSubscribe",
+      "Effect": "Allow",
+      "Action": ["aws-marketplace:ViewSubscriptions", "aws-marketplace:Subscribe"],
+      "Resource": "*",
+      "Condition": {"StringEquals": {"aws:CalledViaLast": "bedrock.amazonaws.com"}}
     }
   ]
 }

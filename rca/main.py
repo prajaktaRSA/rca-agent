@@ -81,8 +81,7 @@ def build_options(incident: str, max_turns: int, budget: float, trace: Trace):
 
 
 async def run(incident: str, max_turns: int, budget: float) -> int:
-    from claude_agent_sdk import (AssistantMessage, ResultMessage, SystemMessage, TextBlock,
-                                  ToolResultBlock, ToolUseBlock, UserMessage, query)
+    from claude_agent_sdk import query
 
     os.environ["CLAUDE_CODE_DISABLE_AUTO_MEMORY"] = "1"
     out = ROOT / "output" / incident
@@ -97,8 +96,27 @@ async def run(incident: str, max_turns: int, budget: float) -> int:
               f"up to date, and write the final RCA to output/{incident}/rca.md.")
     print(f"▶ rca-agent  incident={incident}  max_turns={max_turns}  budget=${budget:.2f}\n")
     trace({"event": "start", "incident": incident, "prompt": prompt})
-    result = None
-    async for msg in query(prompt=prompt, options=options):
+    results: list = []
+    try:
+        await _stream(query(prompt=prompt, options=options), agent_of, tool_names, trace,
+                      lambda r: results.append(r))
+    except Exception as e:  # model access, auth, CLI exit: report cleanly
+        trace({"event": "error", "error": repr(e)})
+        msg = str(e).split("(exit code")[0].strip()
+        print(f"\n✗ run failed: {type(e).__name__}: {msg[:400]}")
+        if "not available" in msg or "Legacy" in msg or "denied" in msg.lower():
+            print("  hint: run `make smoke`; set ANTHROPIC_MODEL to a model id it reports as working.")
+    result = results[-1] if results else None
+    _summary(out, result)
+    rca_path = out / "rca.md"
+    return 0 if result and not result.is_error and rca_path.exists() else 1
+
+
+async def _stream(messages, agent_of, tool_names, trace, on_result) -> None:
+    from claude_agent_sdk import (AssistantMessage, ResultMessage, SystemMessage, TextBlock,
+                                  ToolResultBlock, ToolUseBlock, UserMessage)
+
+    async for msg in messages:
         who = agent_of.get(getattr(msg, "parent_tool_use_id", None) or "", "lead")
         pad = "    " if who != "lead" else ""
         if isinstance(msg, SystemMessage) and msg.subtype == "init":
@@ -134,11 +152,14 @@ async def run(incident: str, max_turns: int, budget: float) -> int:
                     elif tool_names.get(b.tool_use_id) in DELEGATION_TOOLS:
                         print(f"[lead] ⇠ {agent_of.get(b.tool_use_id, '?')} reported back")
         elif isinstance(msg, ResultMessage):
-            result = msg
+            on_result(msg)
             trace({"event": "result", "subtype": msg.subtype, "cost_usd": msg.total_cost_usd,
                    "turns": msg.num_turns, "duration_ms": msg.duration_ms, "result": msg.result,
                    "errors": msg.errors, "permission_denials": msg.permission_denials})
 
+
+
+def _summary(out: Path, result) -> None:
     rca_path = out / "rca.md"
     final = parse_final(result.result if result else "")
     print("\n" + "=" * 72)
@@ -152,7 +173,6 @@ async def run(incident: str, max_turns: int, budget: float) -> int:
         print(f"cost:       {cost}   turns: {result.num_turns}   duration: {result.duration_ms / 1000:.0f}s")
     print(f"files:      {out}/notes.md  {rca_path}  {out}/trace.jsonl")
     print(f"rca.md:     {'written' if rca_path.exists() else 'MISSING'}")
-    return 0 if result and not result.is_error and rca_path.exists() else 1
 
 
 def main(argv: list[str] | None = None) -> int:
