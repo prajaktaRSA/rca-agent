@@ -90,6 +90,22 @@ make eval INCIDENT=inc-1
 bash deploy/teardown.sh
 ```
 
+## Running without Claude: Amazon Nova or OpenAI gpt-oss on Bedrock
+If you can't use Claude on Bedrock (for example, the Marketplace subscription fails with `INVALID_PAYMENT_INSTRUMENT`), run the same agents on Bedrock's first-party models through a local **LiteLLM gateway**. The gateway accepts Anthropic-format requests on `127.0.0.1:4000` and forwards them to Bedrock with the instance role. AWS bills these models per token, directly, with no Marketplace subscription. They are not free, but they are cheap.
+
+```
+make gateway-setup          # once (user_data.sh already does it on new instances)
+make smoke-gw               # tests gpt-oss-120b, gpt-oss-20b, nova-premier, nova-pro, nova-lite
+make run-gw INCIDENT=inc-1 MODEL=gpt-oss-120b
+make eval INCIDENT=inc-1
+make gateway-stop
+```
+Models are defined in `deploy/gateway/litellm_config.yaml`. gpt-oss runs in us-west-2 and Nova in us-east-1, and the IAM policy already allows both.
+
+Caveats:
+- The agent prompts and tools were tuned for Claude. Expect weaker delegation and lower eval scores, especially with the smaller models.
+- The CLI's cost line and the $3 cap use Claude pricing estimates, so they are inaccurate for these models. `--max-turns` still limits the run.
+
 ## Backlog (not in v1)
 - Real Splunk REST tool
 - Real metrics (CloudWatch / Grafana)

@@ -30,6 +30,7 @@ cd "$APP"
 git remote set-url origin "\$(git remote get-url origin | sed -E 's#https://[^@]+@#https://#')"
 uv python install 3.12
 make setup
+make gateway-setup || echo 'gateway setup failed (optional)'
 touch /home/ec2-user/READY
 EOF
 echo "rca-agent setup complete"

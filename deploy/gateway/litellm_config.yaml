@@ -1,0 +1,32 @@
+# Local Anthropic-compatible gateway: the agent (Claude Code CLI) talks Anthropic's
+# Messages API to http://127.0.0.1:4000, LiteLLM forwards to non-Claude models on
+# Bedrock using the instance role. These models are billed by AWS directly (no
+# Marketplace subscription), per token. Bound to localhost only.
+model_list:
+  - model_name: gpt-oss-120b            # OpenAI open-weight, good at tool calling
+    litellm_params:
+      model: bedrock/converse/openai.gpt-oss-120b-1:0
+      aws_region_name: us-west-2
+  - model_name: gpt-oss-20b
+    litellm_params:
+      model: bedrock/converse/openai.gpt-oss-20b-1:0
+      aws_region_name: us-west-2
+  - model_name: nova-premier            # Amazon's most capable Nova
+    litellm_params:
+      model: bedrock/converse/us.amazon.nova-premier-v1:0
+      aws_region_name: us-east-1
+  - model_name: nova-pro
+    litellm_params:
+      model: bedrock/converse/us.amazon.nova-pro-v1:0
+      aws_region_name: us-east-1
+  - model_name: nova-lite
+    litellm_params:
+      model: bedrock/converse/us.amazon.nova-lite-v1:0
+      aws_region_name: us-east-1
+
+litellm_settings:
+  drop_params: true        # drop Anthropic-only params (thinking, cache_control, ...)
+  request_timeout: 300
+
+general_settings:
+  master_key: sk-rca-local  # localhost-only gateway; not a real secret

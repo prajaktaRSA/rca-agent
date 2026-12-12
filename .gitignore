@@ -6,3 +6,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env
+.gateway.log
+.gateway.pid
+.venv-gateway/
