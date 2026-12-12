@@ -70,8 +70,8 @@ Config is env vars only, listed in `deploy/env.example`. No keys in code.
 
 **In AWS CloudShell (us-east-1)**
 ```
-git clone <REPO_URL> rca-agent && cd rca-agent
-bash deploy/aws_setup.sh <REPO_URL>
+git clone https://github.com/prajaktaRSA/rca-agent.git rca-agent && cd rca-agent
+bash deploy/aws_setup.sh https://github.com/prajaktaRSA/rca-agent.git
 ```
 This creates the role `rca-agent-role` (Bedrock invoke + SSM core), an instance profile, a security group with no inbound rules, and a t3.small AL2023 instance with 20 GB gp3, tagged `Name=rca-agent`. It prints the instance id.
 
