@@ -170,7 +170,8 @@ def _summary(out: Path, result) -> None:
     print(f"mitigation: {final['MITIGATION']}")
     if result:
         cost = f"${result.total_cost_usd:.2f}" if result.total_cost_usd is not None else "n/a"
-        print(f"cost:       {cost}   turns: {result.num_turns}   duration: {result.duration_ms / 1000:.0f}s")
+        note = "  (Claude-price estimate; real gateway cost is far lower)" if os.environ.get("ANTHROPIC_BASE_URL") else ""
+        print(f"cost:       {cost}   turns: {result.num_turns}   duration: {result.duration_ms / 1000:.0f}s{note}")
     print(f"files:      {out}/notes.md  {rca_path}  {out}/trace.jsonl")
     print(f"rca.md:     {'written' if rca_path.exists() else 'MISSING'}")
 

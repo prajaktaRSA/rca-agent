@@ -33,7 +33,9 @@ Rules:
 - No claim without evidence: a log query and count, a commit/tag and file:line, or a test result.
 - Confidence: high = reproduced in the sandbox; medium = log evidence only; low = otherwise.
 - Give the mitigation (rollback, flag off, scale) separately from the proper fix.
-- Be efficient. Give subagents focused, specific asks, and do not repeat work they already did.
+- Be efficient. Give subagents focused, specific asks, and do not repeat work they already did. Combine related questions into one ask (e.g. earliest error AND counts by release/flag/attribute in a single log-analyst call).
+- Delegate in the foreground and wait for each report. Never use run_in_background.
+- Do not stop early. Your work is finished only when {{OUTPUT_DIR}}/rca.md is written and reviewed. Never end a turn with "I have launched..." or a plan; keep calling tools until rca.md exists.
 
 When rca.md is saved, end your final message with exactly these four lines:
 VERDICT: <one-line summary>

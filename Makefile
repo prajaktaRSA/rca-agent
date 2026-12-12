@@ -1,5 +1,8 @@
 INCIDENT ?= inc-1
 MODEL ?= gpt-oss-120b
+# Through the gateway the CLI prices tokens as if they were Claude, so its cost cap is
+# meaningless (real gpt-oss/Nova cost is ~100x lower). Turn caps still bound the run.
+GW_BUDGET ?= 100
 GW_URL := http://127.0.0.1:4000
 PY := .venv/bin/python
 UV := $(shell command -v uv 2>/dev/null)
@@ -55,7 +58,7 @@ run-gw: ## make run-gw INCIDENT=inc-1 MODEL=gpt-oss-120b
 	  ANTHROPIC_BASE_URL=$(GW_URL) ANTHROPIC_AUTH_TOKEN=sk-rca-local \
 	  ANTHROPIC_MODEL=$(MODEL) ANTHROPIC_DEFAULT_SONNET_MODEL=$(MODEL) \
 	  ANTHROPIC_DEFAULT_OPUS_MODEL=$(MODEL) ANTHROPIC_DEFAULT_HAIKU_MODEL=$(MODEL) \
-	  $(PY) -m rca.main --incident $(INCIDENT)
+	  $(PY) -m rca.main --incident $(INCIDENT) --budget $(GW_BUDGET)
 
 clean:
 	rm -rf output sandbox

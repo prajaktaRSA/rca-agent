@@ -174,6 +174,9 @@ class Guard:
             sub = tool_input.get("subagent_type")
             if sub not in SUBAGENTS:
                 return False, f"delegate only to {sorted(SUBAGENTS)}; got {sub!r}"
+            if tool_input.get("run_in_background"):
+                return False, ("run subagents in the foreground (omit run_in_background): "
+                               "you need their report before the next step")
             return True, ""
         if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
             return self._writable(tool_input.get("file_path") or tool_input.get("notebook_path", ""), agent)
