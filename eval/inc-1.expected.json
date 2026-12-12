@@ -1,0 +1,10 @@
+{
+  "incident": "inc-1",
+  "root_cause_file": "billing/webhook.py",
+  "root_cause_line": 25,
+  "bad_release": "v1.4.0",
+  "good_release": "v1.3.0",
+  "root_cause": "missing null check on customer['billing_address'] in build_payload",
+  "rejected_decoy": "new_tax_engine",
+  "expected_mitigation": "rollback"
+}

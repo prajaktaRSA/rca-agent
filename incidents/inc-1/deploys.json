@@ -1,0 +1,34 @@
+{
+  "deploys": [
+    {
+      "ts": "2026-11-17T09:12:00Z",
+      "service": "webhook-consumer",
+      "version": "2.8.0",
+      "git_ref": "v2.8.0",
+      "repo": "webhook-consumer",
+      "author": "ci-bot",
+      "status": "succeeded"
+    },
+    {
+      "ts": "2026-11-18T11:30:00Z",
+      "service": "flag-service",
+      "version": "7.2.1",
+      "git_ref": "v7.2.1",
+      "repo": "flag-service",
+      "author": "ci-bot",
+      "status": "succeeded"
+    },
+    {
+      "ts": "2026-11-18T14:01:00Z",
+      "service": "billing-service",
+      "version": "1.4.0",
+      "git_ref": "v1.4.0",
+      "previous_version": "1.3.0",
+      "previous_git_ref": "v1.3.0",
+      "repo": "workspace/mini-billing",
+      "author": "ci-bot",
+      "status": "succeeded",
+      "strategy": "rolling (3 hosts)"
+    }
+  ]
+}

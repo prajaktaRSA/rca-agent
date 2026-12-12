@@ -1,0 +1,220 @@
+{
+ "service": "billing-service",
+ "date": "2026-11-18",
+ "metrics": [
+  "error_rate",
+  "queue_depth"
+ ],
+ "points": [
+  {
+   "minute": "13:45",
+   "error_rate": 0.0056,
+   "queue_depth": 40,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:46",
+   "error_rate": 0.0044,
+   "queue_depth": 35,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:47",
+   "error_rate": 0.0024,
+   "queue_depth": 45,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:48",
+   "error_rate": 0.0053,
+   "queue_depth": 44,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:49",
+   "error_rate": 0.0043,
+   "queue_depth": 35,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:50",
+   "error_rate": 0.006,
+   "queue_depth": 45,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:51",
+   "error_rate": 0.0053,
+   "queue_depth": 44,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:52",
+   "error_rate": 0.0022,
+   "queue_depth": 37,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:53",
+   "error_rate": 0.0039,
+   "queue_depth": 45,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:54",
+   "error_rate": 0.0038,
+   "queue_depth": 39,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:55",
+   "error_rate": 0.0027,
+   "queue_depth": 44,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:56",
+   "error_rate": 0.0037,
+   "queue_depth": 42,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:57",
+   "error_rate": 0.0059,
+   "queue_depth": 42,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:58",
+   "error_rate": 0.0034,
+   "queue_depth": 40,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "13:59",
+   "error_rate": 0.0033,
+   "queue_depth": 36,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "14:00",
+   "error_rate": 0.0054,
+   "queue_depth": 40,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "14:01",
+   "error_rate": 0.0036,
+   "queue_depth": 42,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "14:02",
+   "error_rate": 0.09,
+   "queue_depth": 282,
+   "sampled_log_errors": 4
+  },
+  {
+   "minute": "14:03",
+   "error_rate": 0.2456,
+   "queue_depth": 464,
+   "sampled_log_errors": 1
+  },
+  {
+   "minute": "14:04",
+   "error_rate": 0.2189,
+   "queue_depth": 664,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "14:05",
+   "error_rate": 0.2464,
+   "queue_depth": 899,
+   "sampled_log_errors": 3
+  },
+  {
+   "minute": "14:06",
+   "error_rate": 0.2593,
+   "queue_depth": 1121,
+   "sampled_log_errors": 2
+  },
+  {
+   "minute": "14:07",
+   "error_rate": 0.2277,
+   "queue_depth": 1304,
+   "sampled_log_errors": 3
+  },
+  {
+   "minute": "14:08",
+   "error_rate": 0.2217,
+   "queue_depth": 1532,
+   "sampled_log_errors": 1
+  },
+  {
+   "minute": "14:09",
+   "error_rate": 0.2265,
+   "queue_depth": 1715,
+   "sampled_log_errors": 4
+  },
+  {
+   "minute": "14:10",
+   "error_rate": 0.233,
+   "queue_depth": 1954,
+   "sampled_log_errors": 4
+  },
+  {
+   "minute": "14:11",
+   "error_rate": 0.2529,
+   "queue_depth": 2165,
+   "sampled_log_errors": 3
+  },
+  {
+   "minute": "14:12",
+   "error_rate": 0.2584,
+   "queue_depth": 2383,
+   "sampled_log_errors": 2
+  },
+  {
+   "minute": "14:13",
+   "error_rate": 0.2426,
+   "queue_depth": 2582,
+   "sampled_log_errors": 1
+  },
+  {
+   "minute": "14:14",
+   "error_rate": 0.2331,
+   "queue_depth": 2767,
+   "sampled_log_errors": 4
+  },
+  {
+   "minute": "14:15",
+   "error_rate": 0.2505,
+   "queue_depth": 2954,
+   "sampled_log_errors": 0
+  },
+  {
+   "minute": "14:16",
+   "error_rate": 0.207,
+   "queue_depth": 3187,
+   "sampled_log_errors": 4
+  },
+  {
+   "minute": "14:17",
+   "error_rate": 0.256,
+   "queue_depth": 3385,
+   "sampled_log_errors": 1
+  },
+  {
+   "minute": "14:18",
+   "error_rate": 0.2164,
+   "queue_depth": 3618,
+   "sampled_log_errors": 1
+  },
+  {
+   "minute": "14:19",
+   "error_rate": 0.2283,
+   "queue_depth": 3827,
+   "sampled_log_errors": 0
+  }
+ ]
+}

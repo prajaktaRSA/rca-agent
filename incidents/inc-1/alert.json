@@ -1,0 +1,10 @@
+{
+  "id": "ALERT-7731",
+  "title": "Webhook delivery failures and growing backlog",
+  "service": "billing-service",
+  "severity": "SEV2",
+  "fired_at": "2026-11-18T14:10:00Z",
+  "condition": "webhook_queue_depth > 1000 for 5m AND error_rate > 5%",
+  "description": "Merchant webhooks (order.paid) are not being delivered. The webhook queue is growing and the downstream webhook-consumer reports timeouts.",
+  "dashboard": "billing-service / webhooks"
+}
